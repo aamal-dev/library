@@ -46,3 +46,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('authors', AuthorController::class)->except('index', 'show');
     });
 });
+
+
+use App\Http\Controllers\Api\SettingController;
+
+Route::prefix('settings')->group(function () {
+    Route::get('/', [SettingController::class, 'index']);
+    Route::post('/', [SettingController::class, 'store']);
+    Route::put('/', [SettingController::class, 'update']); // multiple update
+    Route::delete('/{setting}', [SettingController::class, 'destroy']);
+});
+

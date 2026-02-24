@@ -16,8 +16,22 @@ class AuthorFactory extends Factory
      */
     public function definition(): array
     {
+         $countries = [
+            'السعودية',
+            'مصر',
+            'الإمارات',
+            'الأردن',
+            'لبنان',
+            'سوريا',
+            'المغرب',
+            'العراق',
+        ];
+
         return [
             'name' => $this->faker->name(),
+            'birth_date' => $this->faker->optional()->dateTimeBetween('-70 years', '-25 years'),
+            'country' => fake()->randomElement($countries),
         ];
+        
     }
 }

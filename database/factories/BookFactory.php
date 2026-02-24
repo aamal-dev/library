@@ -15,12 +15,51 @@ class BookFactory extends Factory
      *
      * @return array<string, mixed>
      */
+
+    private function generateTitle(): string
+    {
+        $prefixes = [
+            'مدخل إلى',
+            'أساسيات',
+            'دليل',
+            'المرجع الشامل في',
+            'احتراف',
+            'مبادئ',
+            'تطبيقات',
+        ];
+
+        $domains = [
+            'البرمجة',
+            'تطوير الويب',
+            'هندسة البرمجيات',
+            'الذكاء الاصطناعي',
+            'قواعد البيانات',
+            'أمن المعلومات',
+            'تحليل البيانات',
+            'الخوارزميات',
+            'تطوير التطبيقات',
+        ];
+
+        $suffixes = [
+            '',
+            'الحديثة',
+            'المتقدمة',
+            'العملية',
+            'باستخدام Laravel',
+            'باستخدام PHP',
+            'في المشاريع الحقيقية',
+        ];
+
+        return fake()->randomElement($prefixes) . ' '
+            . fake()->randomElement($domains) . ' '
+            . fake()->randomElement($suffixes);
+    }
     public function definition(): array
     {
         $totalCopies = $this->faker->numberBetween(1, 20);
         return [
             'ISBN' => $this->faker->isbn13(),
-            'title' => $this->faker->text(70),
+            'title' => $this->generateTitle(),
             'price' => $this->faker->randomFloat(2, 0, 99),
             'mortgage' => $this->faker->randomFloat(2, 0, 9999),
             'authorship_date' => $this->faker->optional()->date(),

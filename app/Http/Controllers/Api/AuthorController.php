@@ -22,15 +22,13 @@ class AuthorController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated =$request->validate([
             'name' => 'required|max:70',
             'birth_date' => 'nullable|date',
             'country' => 'nullable|string|max:100'
         ]);
 
-        $author = new Author();
-        $author->name = $request->name;
-        $author->save();
+        $author = Author::create($validated);
 
         return apiSuccess("تمت إضافة المؤلف", $author);
     }
@@ -40,14 +38,14 @@ class AuthorController extends Controller
      */
     public function update(Request $request, Author $author)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => "required|max:70",
             'birth_date' => 'nullable|date|before:today',
             'country' => 'nullable|string|max:100'
         ]);
 
-        $author->name = $request->name;
-        $author->save();
+        $author->update($validated) ;
+        return $author;
 
         return apiSuccess("تم تعديل المؤلف", $author);
     }

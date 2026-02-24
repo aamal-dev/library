@@ -10,38 +10,49 @@ class Book extends Model
     /** @use HasFactory<\Database\Factories\BookFactory> */
     use HasFactory;
 
-     protected $fillable = ['ISBN' , 'title' , 'price' , 'mortgage' ,'pages',
-    'borrow_duration','total_copies','stock','authorship_date' , 'cover','category_id' ];
- 
+    protected $fillable = [
+        'ISBN',
+        'title',
+        'price',
+        'mortgage',
+        'pages',
+        'borrow_duration',
+        'total_copies',
+        'stock',
+        'authorship_date',
+        'cover',
+        'category_id'
+    ];
+
     //  protected $guraded = [];
 
 
-    function category(){
+    function category()
+    {
         return $this->belongsTo(Category::class);
     }
-    function authors(){
+    function authors()
+    {
         return $this->belongsToMany(Author::class);
     }
 
     public function scopeSearch($query, array $filters = [])
     {
         return $query
-            ->when(isset($filters['title']) && $filters['title'], function ($q) use ($filters) {
-                return $q->where('title', 'like', "%{$filters['title']}%");
-            })
-            ->when(isset($filters['category_name']) && $filters['category_name'], function ($q) use ($filters) {
-                return $q->whereHas('category', function ($subQuery) use ($filters) {
-                    $subQuery->where('name', 'like', "%{$filters['category_name']}%");
-                });
-            })
-            ->when(isset($filters['author_name']) && $filters['author_name'], function ($q) use ($filters) {
-                return $q->whereHas('authors', function ($subQuery) use ($filters) {
-                    $subQuery->where('name', 'like', "%{$filters['author_name']}%");
-                });
-            });
+        ->when($filters['title'] ?? null, fn ($q, $title) =>
+            $q->where('title', 'like', "%{$title}%")
+        )
+        ->when($filters['category_id'] ?? null, fn ($q, $categoryId) =>
+            $q->where('category_id', $categoryId)
+        )
+        ->when($filters['author_id'] ?? null, fn ($q, $authorId) =>
+            $q->whereHas('authors', fn ($sub) =>
+                $sub->where('id', $authorId)
+            )
+        );        
     }
 
-     public function rating()
+    public function rating()
     {
         return $this->belongsToMany(Customer::class, 'ratings')
             ->withPivot('rate')

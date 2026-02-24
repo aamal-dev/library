@@ -19,7 +19,7 @@ class BookController extends Controller
     public function index(Request $request)
     {
 
-        $filters = $request->only(['title', 'category_name', 'author_name']);
+        $filters = $request->only(['title', 'category_id', 'author_id']);
 
 
         $books = Book::with(['category', 'authors','rating'])

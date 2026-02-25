@@ -22,9 +22,9 @@ class BookController extends Controller
         $filters = $request->only(['title', 'category_id', 'author_id']);
 
 
-        $books = Book::with(['category', 'authors','rating'])
+        $books = Book::with(['category', 'authors', 'rating'])
             ->withAvg('rating as rating', 'ratings.rate')
-            ->search($filters)            
+            ->search($filters)
             ->paginate(10);
 
         // return $books;
@@ -104,5 +104,21 @@ class BookController extends Controller
         }
         $book->delete();
         return apiSuccess("تم حذف الكتاب");
+    }
+    /**
+     * topBorrowed function
+     *
+     * @return void
+     */
+    public function topBorrowed(Request $request)
+    {
+        $count = $request->count ?? 5;
+        // return $count;
+        $topBooks = Book::withCount('transactions')
+            ->orderByDesc('transactions_count')
+            ->take($count)
+            ->get();
+        
+        return apiSuccess('Top borrowed book', $topBooks);
     }
 }

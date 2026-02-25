@@ -19,7 +19,13 @@ Route::post('register', [ِAuthController::class, 'register']);
 Route::patch('changePassword', [ِAuthController::class, 'changePassword']);
 
 Route::get('categories', [CategoryController::class, 'index']);
+
+
+Route::get('/books/top-borrowed', [BookController::class, 'topBorrowed']);
 Route::apiResource('books', BookController::class)->only('index', 'show');
+
+Route::get('/footer', [SettingController::class, 'footer']);
+
 Route::apiResource('authors', AuthorController::class)->only('index');
 
 Route::middleware('auth:sanctum')->group(function () {

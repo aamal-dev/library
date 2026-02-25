@@ -39,17 +39,25 @@ class Book extends Model
     public function scopeSearch($query, array $filters = [])
     {
         return $query
-        ->when($filters['title'] ?? null, fn ($q, $title) =>
-            $q->where('title', 'like', "%{$title}%")
-        )
-        ->when($filters['category_id'] ?? null, fn ($q, $categoryId) =>
-            $q->where('category_id', $categoryId)
-        )
-        ->when($filters['author_id'] ?? null, fn ($q, $authorId) =>
-            $q->whereHas('authors', fn ($sub) =>
-                $sub->where('id', $authorId)
+            ->when(
+                $filters['title'] ?? null,
+                fn($q, $title) =>
+                $q->where('title', 'like', "%{$title}%")
             )
-        );        
+            ->when(
+                $filters['category_id'] ?? null,
+                fn($q, $categoryId) =>
+                $q->where('category_id', $categoryId)
+            )
+            ->when(
+                $filters['author_id'] ?? null,
+                fn($q, $authorId) =>
+                $q->whereHas(
+                    'authors',
+                    fn($sub) =>
+                    $sub->where('id', $authorId)
+                )
+            );
     }
 
     public function rating()
@@ -57,5 +65,10 @@ class Book extends Model
         return $this->belongsToMany(Customer::class, 'ratings')
             ->withPivot('rate')
             ->withTimestamps();
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
     }
 }

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Author;
 use App\Models\Book;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -17,9 +16,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([CategorySeeder::class,   UserSeeder::class ]);
+        $this->call([CategorySeeder::class,   UserSeeder::class]);
         $this->call(SettingSeeder::class);
-        
+
         $authors = Author::factory()->count(20)->create();
 
         Book::factory()
@@ -30,7 +29,7 @@ class DatabaseSeeder extends Seeder
                     $authors->random(rand(1, 3))->pluck('id')
                 );
             });
-        
+
         $book = [
             "ISBN" => "1112223334445",
             "title" => "تيسير الأمور في ملء القدور",
@@ -39,5 +38,8 @@ class DatabaseSeeder extends Seeder
             "category_id" => 5
         ];
         Book::create($book);
+        
+        $this->call(BillSeeder::class);
+        $this->call(TransactionSeeder::class);
     }
 }

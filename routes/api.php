@@ -3,8 +3,10 @@
 use App\Http\Controllers\Api\AuthorController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\BookController;
+use App\Http\Controllers\Api\BookStockOperationController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\ِAuthController;
+use App\Http\Controllers\SettingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +44,11 @@ Route::middleware('auth:sanctum')->group(function () {
                 }
             );
 
+        Route::controller(SettingController::class)->group(function () {
+            Route::get('/settings',  'index');
+            Route::post('settings',  'update');
+        });
+        Route::post('bookStock', [BookStockOperationController::class, 'store']);
         Route::apiResource('books', BookController::class)->except('index', 'show');
         Route::apiResource('authors', AuthorController::class)->except('index', 'show');
     });

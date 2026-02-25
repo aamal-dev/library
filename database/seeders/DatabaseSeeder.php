@@ -17,10 +17,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([CategorySeeder::class,   UserSeeder::class ]);
+        $this->call(SettingSeeder::class);
+        
         $authors = Author::factory()->count(20)->create();
 
-        $this->call([CategorySeeder::class,   UserSeeder::class]);
-        
         Book::factory()
             ->count(30)
             ->create()
@@ -29,5 +30,14 @@ class DatabaseSeeder extends Seeder
                     $authors->random(rand(1, 3))->pluck('id')
                 );
             });
+        
+        $book = [
+            "ISBN" => "1112223334445",
+            "title" => "تيسير الأمور في ملء القدور",
+            "price" => 1,
+            "mortgage" => 10,
+            "category_id" => 5
+        ];
+        Book::create($book);
     }
 }

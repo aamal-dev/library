@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('book_stock_operations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('book_id')->constrained();
             $table->integer('quantity');
             $table->enum('type', ['add', 'destroy']); // إضافة أو اتلاف
             $table->boolean('remove_from_remaining')->default(false);
+            $table->foreignId('book_id')->constrained();
             $table->timestamps();
         });
     }

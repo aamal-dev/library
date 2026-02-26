@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([CategorySeeder::class,   UserSeeder::class]);
         $this->call(SettingSeeder::class);
 
-        $authors = Author::factory()->count(20)->create();
+        $authors = Author::factory()->count(20)->create();        
 
         Book::factory()
             ->count(30)
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
             "title" => "تيسير الأمور في ملء القدور",
             "price" => 1,
             "mortgage" => 10,
-            "category_id" => 5
+            "category_id" => 5,
         ];
         Book::create($book);
         
